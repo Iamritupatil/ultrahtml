@@ -332,6 +332,7 @@ export function parse(input: string | ReturnType<typeof html>): any {
 			}
 			// account for abuse of self-closing tags when an end-tag is also provided:
 			else if (
+				tags.length > 0 &&
 				token[2] + '' === tags[tags.length - 1].name &&
 				tags[tags.length - 1].isSelfClosingTag === true
 			) {
